@@ -1,14 +1,14 @@
 # Automatización de la Línea de Empaquetamiento de Mandarinas (Fruver 1A S.A.)
 
-Documentación técnica oficial del proyecto de automatización para el Segundo Examen Parcial de Automatización y Control de Procesos e Internet Industrial de las Cosas (Universidad de La Sabana, 2026-2)[cite: 2].
-
+Documentación técnica oficial del proyecto de automatización para el Segundo Examen Parcial de Automatización y Control de Procesos e Internet 
+Universidad de La Sabana 2026-2
 ---
 
 ## 1. Información del Equipo y Roles
 
-* **Integrante 1:** Simón Montoya Pachón – **Rol:** [Ej: Arquitecto de Software / Programador CODESYS] – **Contribuciones:** [Descripción detallada de aportes en el diseño, desarrollo de lógica LADDER y HMI].
-* **Integrante 2:** Juan Manuel Calderón – **Rol:** [Ej: Ingeniero de Hardware / Integrador OpenPLC] – **Contribuciones:** [Descripción detallada de aportes en el montaje, conexionado y validación del prototipo físico].
-* **Integrante 3:** Camilo Ramírez – **Rol:** [Ej: Ingeniero de Validación / Documentación] – **Contribuciones:** [Descripción detallada de aportes en pruebas de simulación, integración y redacción de la Wiki].
+* **Integrante 1:** Simón Montoya Pachón – **Rol:** : Arquitecto de HMI/ Programador CODESYS] – **Contribuciones:** [Descripción detallada de aportes en el diseño, desarrollo de lógica LADDER y HMI].
+* **Integrante 2:** Juan Manuel Calderón – **Rol:** : Diseñador de Hardware / Integrador OpenPLC] – **Contribuciones:** [Descripción detallada de aportes en el montaje, conexionado y validación del prototipo físico].
+* **Integrante 3:** Camilo Ramírez – **Rol:** : Ingeniero de Validación / Documentación] – **Contribuciones:** [Descripción detallada de aportes en pruebas de simulación, integración y redacción de la Wiki].
 
 ---
 

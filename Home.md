@@ -9,6 +9,7 @@
 | Simón Montoya Pachón | Arquitectura HMI y programación CODESYS  |
 | Juan Manuel Calderón | Diseño de hardware e integración OpenPLC |
 | Camilo Ramírez       | Validación y documentación               |
+(Cabe resaltar que los 3 integrantes participaron de manera activa en el proceso de creacion y ensamble de maqueta y demas operaciones necesarias para la finalizacion del parcial)
 
 ## Objetivo
 

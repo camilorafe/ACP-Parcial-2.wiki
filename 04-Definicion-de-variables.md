@@ -1,16 +1,20 @@
-04. Definición de variables
-Las variables implementadas en `PLC_PRG` corresponden a controles del operador, sensores, variables internas, actuadores, señalización, temporizadores y variables utilizadas para la animación de la HMI.
-4.1 Variables principales
-Variable	Tipo	Categoría	Descripción
-xStart	BOOL	Entrada	Inicio del proceso
-xStop	BOOL	Entrada	Detención normal del proceso
-xEmergency	BOOL	Entrada	Parada de emergencia
-xS1_BoxPresent	BOOL	Entrada	Detección de presencia de caja
-xS2_OrangeSensor	BOOL	Entrada	Detección de naranja
-xSystemOn	BOOL	Interna	Estado general de funcionamiento
-xBoxFull	BOOL	Interna	Indica condición de caja llena
-xMotorBoxes	BOOL	Salida	Control del motor de cajas
-xMotorOranges	BOOL	Salida	Control del motor de naranjas
-xPilotRun	BOOL	Salida	Piloto indicador de funcionamiento
-xPilotFault	BOOL	Salida	Piloto indicador de anomalía
-> **Nota:** Las direcciones físicas de entradas y salidas del prototipo se documentarán cuando se consolide el cableado final.
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">04. Definición de variables</span></h1><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Las variables implementadas en </span><code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">PLC_PRG</span></code><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;"> corresponden a controles del operador, sensores, variables internas, actuadores, señalización, temporizadores y variables utilizadas para la animación de la HMI.</span></p><h2 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">4.1 Variables principales</span></h2>
+Variable | Tipo | Categoría | Descripción
+-- | -- | -- | --
+xStart | BOOL | Entrada | Inicio del proceso
+xStop | BOOL | Entrada | Detención normal del proceso
+xEmergency | BOOL | Entrada | Parada de emergencia
+xS1_BoxPresent | BOOL | Entrada | Detección de presencia de caja
+xS2_OrangeSensor | BOOL | Entrada | Detección de naranja
+xSystemOn | BOOL | Interna | Estado general de funcionamiento
+xBoxFull | BOOL | Interna | Indica condición de caja llena
+xMotorBoxes | BOOL | Salida | Control del motor de cajas
+xMotorOranges | BOOL | Salida | Control del motor de naranjas
+xPilotRun | BOOL | Salida | Piloto indicador de funcionamiento
+xPilotFault | BOOL | Salida | Piloto indicador de anomalía
+
+<blockquote style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><strong style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Nota:</span></strong><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;"> Las direcciones físicas de entradas y salidas del prototipo se documentarán cuando se consolide el cableado final.</span></p></blockquote></body></html><!--EndFragment-->
+</body>
+</html>

@@ -1,20 +1,35 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">04. Definición de variables</span></h1><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Las variables implementadas en </span><code style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">PLC_PRG</span></code><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;"> corresponden a controles del operador, sensores, variables internas, actuadores, señalización, temporizadores y variables utilizadas para la animación de la HMI.</span></p><h2 style="font-family: &quot;Google Sans&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">4.1 Variables principales</span></h2>
-Variable | Tipo | Categoría | Descripción
--- | -- | -- | --
-xStart | BOOL | Entrada | Inicio del proceso
-xStop | BOOL | Entrada | Detención normal del proceso
-xEmergency | BOOL | Entrada | Parada de emergencia
-xS1_BoxPresent | BOOL | Entrada | Detección de presencia de caja
-xS2_OrangeSensor | BOOL | Entrada | Detección de naranja
-xSystemOn | BOOL | Interna | Estado general de funcionamiento
-xBoxFull | BOOL | Interna | Indica condición de caja llena
-xMotorBoxes | BOOL | Salida | Control del motor de cajas
-xMotorOranges | BOOL | Salida | Control del motor de naranjas
-xPilotRun | BOOL | Salida | Piloto indicador de funcionamiento
-xPilotFault | BOOL | Salida | Piloto indicador de anomalía
+# 04. Definición de variables
 
-<blockquote style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><p style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><strong style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important;"><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;">Nota:</span></strong><span class="selected" style="font-family: &quot;Google Sans Text&quot;, sans-serif !important; line-height: 1.15 !important; margin-top: 0px !important; margin-left: 0px !important; margin-right: 0px !important; background-color: transparent !important;"> Las direcciones físicas de entradas y salidas del prototipo se documentarán cuando se consolide el cableado final.</span></p></blockquote></body></html><!--EndFragment-->
-</body>
-</html>
+Las variables implementadas en `PLC_PRG` incluyen señales de operación, sensores, variables internas, actuadores, pilotos, temporizadores, contador y variables utilizadas para la animación de la HMI.
+
+## 4.1 Variables implementadas
+
+| Variable | Tipo | Categoría | Descripción |
+|---|---|---|---|
+| `xStart` | BOOL | Operador | Botón de encendido |
+| `xStop` | BOOL | Operador | Botón de parada |
+| `xEmergency` | BOOL | Operador | Botón de emergencia |
+| `xS1_BoxPresent` | BOOL | Sensor | Sensor de caja |
+| `xS2_OrangeSensor` | BOOL | Sensor | Sensor de naranja |
+| `xSystemOn` | BOOL | Interna | Estado interno del sistema |
+| `xBoxFull` | BOOL | Interna | Estado de caja llena |
+| `xMotorBoxes` | BOOL | Actuador | Motor de cajas |
+| `xMotorOranges` | BOOL | Actuador | Motor de naranjas |
+| `xPilotRun` | BOOL | Piloto | Luz de encendido |
+| `xPilotFault` | BOOL | Piloto | Luz de emergencia |
+| `fbS2Edge` | R_TRIG | Función | Detección de flanco del sensor de naranja |
+| `fbOrangeCounter` | CTU | Función | Conteo de naranjas |
+| `tBoxArrival` | TON | Temporizador | Temporización de llegada de caja |
+| `tBoxExit` | TON | Temporizador | Temporización de salida de caja |
+| `tOrangeInterval` | TON | Temporizador | Intervalo de detección de naranjas |
+| `iOrangeCount` | WORD | Contador | Valor del conteo de naranjas |
+| `tBoxArrivalET` | TIME | Tiempo | Tiempo transcurrido de llegada de caja |
+| `tBoxExitET` | TIME | Tiempo | Tiempo transcurrido de salida de caja |
+| `tOrangeIntervalET` | TIME | Tiempo | Tiempo transcurrido del intervalo de naranja |
+| `tAnimClockET` | TIME | Tiempo | Tiempo transcurrido de animación |
+| `iBoxAnimX` | INT | HMI | Posición horizontal de la caja |
+| `xAnimPulse` | BOOL | HMI | Pulso utilizado para actualizar la animación |
+| `tAnimClock` | TON | HMI | Temporización de la animación |
+| `iOrangeAnimX` | INT | HMI | Posición horizontal de la naranja |
+| `iOrangeAnimY` | INT | HMI | Posición vertical de la naranja |
+| `xOrangeVisible` | BOOL | HMI | Control de visibilidad de la naranja |

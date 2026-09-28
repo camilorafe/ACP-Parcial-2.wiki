@@ -1,6 +1,6 @@
 # Automatización de línea de empaque de mandarinas
 
-**Fruver 1A S.A. — Automatización y Control de Procesos / IIoT**
+**Fruver 1A S.A. — Automatización y Control de Procesos **
 
 ## Integrantes
 

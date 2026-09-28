@@ -24,7 +24,7 @@ El proceso de referencia contempla **50 mandarinas por caja** y una meta de **10
 ## Navegación
 
 * [[Descripción del proceso](01-Descripcion-del-proceso)
-* [[Requerimientos y restricciones](02-Requerimientos-y-restricciones)
+* [[Requerimientos](02-Requerimientos-y-restricciones)
 * [[Arquitectura de la solución](03-Arquitectura-de-la-solucion)
 * [[Definición de variables](04-Definicion-de-variables)
 * [[Diagrama secuencial](05-Diagrama-secuencial)

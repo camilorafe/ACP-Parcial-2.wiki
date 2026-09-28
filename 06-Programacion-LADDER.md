@@ -30,6 +30,6 @@ xPilotRun       → Piloto de funcionamiento
 xPilotFault     → Piloto de anomalía
 
 <h2>6.4 Conteo</h2><p>El conteo se realiza mediante:</p><pre><code class="language-text">fbS2Edge → fbOrangeCounter → iOrangeCount
-</code></pre><p>En la implementación actual de simulación se utiliza un límite experimental de <strong>5 objetos</strong> para facilitar las pruebas del prototipo.</p><blockquote><p><strong>PENDIENTE:</strong> incorporar en la versión final la evidencia del LADDER desarrollado en CODESYS y verificar el valor definitivo utilizado para representar las 50 mandarinas por caja.</p></blockquote></body></html><!--EndFragment-->
+</code></pre><p>En la implementación actual de simulación se utiliza un límite experimental de <strong>5 objetos</strong> para facilitar las pruebas del prototipo.</p><blockquote><p>
 </body>
 </html>

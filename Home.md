@@ -1,92 +1,65 @@
-# Automatización de la Línea de Empaquetamiento de Mandarinas (Fruver 1A S.A.)
+# Automatización de la Línea de Empacado de Mandarinas – Fruver 1A S.A.
 
-Documentación técnica oficial del proyecto de automatización para el Segundo Examen Parcial de Automatización y Control de Procesos e Internet 
-Universidad de La Sabana 2026-2
----
-
-## 1. Información del Equipo y Roles
-
-* **Integrante 1:** Simón Montoya Pachón – **Rol:** : Arquitecto de HMI/ Programador CODESYS] – **Contribuciones:** [Descripción detallada de aportes en el diseño, desarrollo de lógica LADDER y HMI].
-* **Integrante 2:** Juan Manuel Calderón – **Rol:** : Diseñador de Hardware / Integrador OpenPLC] – **Contribuciones:** [Descripción detallada de aportes en el montaje, conexionado y validación del prototipo físico].
-* **Integrante 3:** Camilo Ramírez – **Rol:** : Ingeniero de Validación / Documentación] – **Contribuciones:** [Descripción detallada de aportes en pruebas de simulación, integración y redacción de la Wiki].
+**Curso:** Automatización y Control de Procesos – Internet Industrial de las Cosas  
+**Universidad:** Universidad de La Sabana – Facultad de Ingeniería  
+**Evaluación:** Segundo Examen Parcial  
+**Fechas:** Entrega de documentación: 28 de septiembre de 2026 | Sustentación presencial: 29 de septiembre de 2026 (9:00 a. m.)[cite: 2]  
 
 ---
 
-## 2. Descripción del Proyecto y Restricciones de Diseño
+## Equipo de Ingeniería y Autores
 
-La empresa Fruver 1A S.A. requiere la automatización de su línea de empaquetamiento de mandarinas de exportación con el objetivo de alcanzar una producción de 100 cajas diarias, conteniendo cada caja 50 unidades[cite: 2].
-
-### Estándares de Diseño de Ingeniería y Restricciones:
-* **Diseño Ingenieril (60% de la evaluación):** Refinamiento de la solución al problema planteado mediante conceptos teóricos y prácticos vistos en clase, validando el funcionamiento tanto a nivel de simulación como en prototipado físico[cite: 2].
-* **Seguridad (Safety):** Implementación de paradas de emergencia físicas y lógicas para el desacoplamiento seguro del sistema, activando indicadores luminosos de fallo (`xPilotFault`)[cite: 2].
-* **Control por Tiempo (Simulación HMI):** Estructuración en CODESYS empleando bloques temporizadores (`TON`) para simular la dinámica de llegada de cajas ($8\text{s}$), salida de cajas ($4\text{s}$) y el intervalo entre mandarinas ($7.8\text{s}$)[cite: 1, 2].
-* **Control por Sensores (Prototipo Físico):** Integración con plataformas OpenPLC para la lectura de sensores reales y el control directo de actuadores (motores y bandas transportadoras)[cite: 2].
-* **Normativa:** Programación desarrollada bajo el estándar internacional IEC 61131-3 en lenguaje LADDER[cite: 2].
+* **Camilo Ramírez Fernández**  
+* **Simón Montoya Pachón**  
+* **Juan Manuel Calderón Quintero**  
 
 ---
 
-## 3. Tabla de Definición de Variables
+## Resumen Ejecutivo
 
-A partir del código fuente en CODESYS, se definen las variables del sistema clasificadas según su atributo, tipo y descripción:
+La empresa Fruver 1A S.A. proyecta consolidar su posicionamiento en el mercado internacional de exportación de mandarinas mediante la automatización de su línea de empaquetamiento, con una meta operativa de 100 cajas diarias de calidad de exportación, estipulando 50 unidades por contenedor[cite: 2]. 
 
-| Nombre de Variable | Atributo / Tipo | Descripción |
+La solución de ingeniería implementada integra un sistema de control basado en PLC, instrumentación de campo y actuadores electromecánicos, estructurado en dos fases complementarias:
+1. **Simulación Dinámica en CODESYS:** Entorno HMI animado con programación en lenguaje LADDER bajo un enfoque de control por tiempo, utilizando bloques temporizadores (`TON`) para la emulación de señales de sensor[cite: 1, 2].
+2. **Prototipado Físico en OpenPLC:** Plataforma de ejecución de lógica LADDER orientada a eventos y control por sensores reales para el manejo de actuadores de campo[cite: 2].
+
+---
+
+## Funcionamiento Funcional del Sistema (Simulación)
+
+* **Arranque y Enclavamiento:** El operador activa el sistema mediante el pulsador de marcha (`Start`), estableciendo un enclavamiento lógico que se mantiene activo hasta la recepción de una orden de paro (`Stop`) o la activación de la parada de emergencia, encendiendo simultáneamente el indicador luminoso de marcha (`xPilotRun`)[cite: 1, 2].
+* **Gestión de Contenedores:** La banda transportadora de cajas posiciona un contenedor vacío bajo la estación de llenado mediante la detección del sensor de presencia (`S1`)[cite: 1].
+* **Dosificación y Conteo de Fruta:** Con el contenedor posicionado, se habilita la banda transportadora de producto. El sensor óptico (`S2`) registra el paso de cada unidad, incrementando el registro de un contador ascendente (`CTU`)[cite: 1].
+* **Evacuación de Lote:** Al completarse la capacidad nominal de la caja, se detiene la alimentación de fruta y se acciona la evacuación de la caja llena. El ciclo se reinicia de manera continua con la llegada del siguiente contenedor[cite: 1].
+* **Gestión de Anomalías:** El accionamiento de la parada de emergencia desenergiza el sistema y conmuta el indicador luminoso de fallo (`xPilotFault`)[cite: 1, 2].
+
+---
+
+## Parámetros Operativos de la Simulación
+
+| Parámetro del Proceso | Valor Configurado | Variable Asociada |
 | :--- | :--- | :--- |
-| `xStart` | Entrada (BOOL) | Pulsador de arranque del operador[cite: 1]. |
-| `xStop` | Entrada (BOOL) | Pulsador de parada normal del proceso[cite: 1]. |
-| `xEmergency` | Entrada (BOOL) | Pulsador de parada de emergencia[cite: 1]. |
-| `xS1_BoxPresent` | Sensor / Interno (BOOL) | Detector de presencia de caja en la estación de llenado[cite: 1]. |
-| `xS2_OrangeSensor` | Sensor / Interno (BOOL) | Sensor de conteo de mandarinas[cite: 1]. |
-| `xSystemOn` | Memoria / Relay (BOOL) | Bandera interna de estado de sistema activo[cite: 1]. |
-| `xBoxFull` | Memoria / Relay (BOOL) | Indicador de caja que alcanzó el límite de capacidad[cite: 1]. |
-| `xMotorBoxes` | Salida (BOOL) | Actuador de la banda transportadora de cajas[cite: 1]. |
-| `xMotorOranges` | Salida (BOOL) | Actuador de la banda transportadora de mandarinas[cite: 1]. |
-| `xPilotRun` | Salida (BOOL) | Luz piloto de funcionamiento normal[cite: 1]. |
-| `xPilotFault` | Salida (BOOL) | Luz piloto indicadora de fallo o emergencia[cite: 1]. |
-| `fbOrangeCounter` | Bloque (CTU) | Contador de mandarinas por caja (PV = 5 en simulación / 50 real)[cite: 1]. |
-| `tBoxArrival` | Bloque (TON) | Temporizador de retardo para llegada de cajas ($8\text{s}$)[cite: 1, 2]. |
-| `tBoxExit` | Bloque (TON) | Temporizador de retardo para salida de cajas ($4\text{s}$)[cite: 1, 2]. |
+| Retardo de llegada de caja vacía | 8 segundos | `tBoxArrival`[cite: 1, 2] |
+| Retardo de salida de caja llena | 4 segundos | `tBoxExit`[cite: 1, 2] |
+| Intervalo entre unidades de fruta | 7.8 segundos | `tOrangeInterval`[cite: 1] |
+| Unidades por caja (Valor Preestablecido) | 5 (Escala de pruebas / 50 nominal) | `fbOrangeCounter`[cite: 1] |
+| Ciclo de ejecución del PLC | 20 milisegundos | `MainTask`[cite: 1] |
 
 ---
 
-## 4. Diagrama de Circuito Eléctrico y Conexión al PLC
+## Índice de Contenidos de la Wiki
 
-*Nota: Insertar el diagrama esquemático de conexiones eléctricas (Fritzing, AutoCAD o PDF) que detalle la interfaz entre los sensores físicos (inductivos y ópticos), los actuadores (motores de corriente continua o AC mediante relés), las luces piloto, el pulsador de parada de emergencia y los pines de E/S del hardware del PLC.*
-
----
-
-## 5. Diagrama de Actividades / Secuencial del Proceso
-
-1. **Inicialización:** El operador acciona `xStart`, validando previamente la ausencia de fallas en `xEmergency` y `xStop`. Se activa la bandera `xSystemOn` y el indicador luminoso `xPilotRun`[cite: 1, 2].
-2. **Transporte de Caja:** La banda transportadora de cajas se acciona (`xMotorBoxes`) hasta que el sensor `xS1_BoxPresent` detecta la posición correcta de la caja[cite: 1].
-3. **Proceso de Llenado:** Se activa la banda transportadora de mandarinas (`xMotorOranges`). Cada objeto detectado por el sensor `xS2_OrangeSensor` genera un flanco de subida (`R_TRIG`), incrementando el contador (`fbOrangeCounter`)[cite: 1].
-4. **Finalización de Ciclo:** Al completarse el valor preestablecido (`PV`), se activa `xBoxFull`, deteniendo la alimentación de mandarinas e iniciando el temporizador de salida de caja llena (`tBoxExit`) para restablecer el ciclo[cite: 1].
-
----
-
-## 6. Programación LADDER (Implementación CODESYS)
-
-La lógica de control desarrollada en CODESYS V3.5 se encuentra contenida en el archivo XML del repositorio (`Parcial Final .xml`). La arquitectura se divide en las siguientes redes principales:
-
-* **Control de Estado (Redes 1 a 3):** Implementación de lógica de enclavamiento (Set/Reset) para la variable `xSystemOn`, condicionada por las entradas de marcha, parada y emergencia[cite: 1].
-* **Detección de Flancos (Red 4):** Uso del bloque funcional `R_TRIG` (`fbS2Edge`) para asegurar el conteo preciso de los pulsos del sensor óptico de mandarinas[cite: 1].
-* **Conteo (Red 5):** Bloque contador ascendente `CTU` (`fbOrangeCounter`) configurado con variable de valor preestablecido (`PV`)[cite: 1].
-* **Animaciones HMI (Redes 11 a 13):** Uso de bloques operadores aritméticos (`ADD`, `SUB`, `MOVE`) sincronizados con un reloj de pulso (`tAnimClock`) para representar gráficamente el desplazamiento horizontal de la caja (`iBoxAnimX`) y la caída de la fruta (`iOrangeAnimX`)[cite: 1].
-
----
-
-## 7. Declaración del Uso de Herramientas de Inteligencia Artificial
-
-De conformidad con los lineamientos institucionales y los requerimientos de la rúbrica:
-
-1. **Herramientas Consultadas:** Google Gemini[cite: 2].
-2. **Instrucciones / Prompts Empleados:** 
-   * *Prompt:* "Ayúdame a estructurar la interpretación del archivo XML de CODESYS para la extracción de variables del bloque PLC_PRG."
-   * *Prompt:* "Genera la documentación técnica en formato Markdown para una Wiki de ingeniería industrial enfocada en control secuencial con temporizadores y contadores en Ladder."
-3. **Validación de Resultados:** El equipo de trabajo verificó la exactitud técnica de cada variable y bloque lógico contrastándolos directamente con el entorno de desarrollo CODESYS V3.5, garantizando la consistencia y veracidad de la solución implementada.
-
----
-
-## 8. Enlace al Video Demostrativo y Archivos del Proyecto
-
-* **Enlace al Video de Sustentación:** [Insertar enlace de MS Teams con permisos de reproducción directa sin descarga previa][cite: 2].
-* **Archivos Adjuntos:** Los códigos fuente en formato comprimido (`.zip`) correspondientes a CODESYS y OpenPLC se encuentran alojados en la sección de entregables del repositorio.
+1. [Descripción del Problema](Problem-Description.md)
+2. [Requisitos y Restricciones de Diseño](Design-Requirements.md)
+3. [Estándares de Ingeniería Aplicados](Engineering-Standards.md)
+4. [Diseño de la Solución (Diagramas Secuenciales)](Process-Workflow.md)
+5. [Definición de Variables (CODESYS y OpenPLC)](Variable-Mapping.md)
+6. [Diagrama de Circuito Eléctrico](Electrical-Schematics.md)
+7. [Programación LADDER en CODESYS](Ladder-Programming.md)
+8. [Interfaz HMI en CODESYS](HMI-Design.md)
+9. [Implementación en Prototipo OpenPLC](OpenPLC-Implementation.md)
+10. [Validación y Pruebas](Validation.md)
+11. [Roles, Contribuciones y Actas de Reunión](Team-Roles.md)
+12. [Declaración del Uso de Inteligencia Artificial](AI-Usage.md)
+13. [Aprendizajes y Mejoras Futuras](Future-Improvements.md)
+14. [Referencias y Anexos (Formato IEEE)](References.md)

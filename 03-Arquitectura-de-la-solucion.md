@@ -1,8 +1,8 @@
 <html>
 <body>
-<!--StartFragment--><html><head></head><body><h1>Arquitectura de la solución</h1><h2>CODESYS</h2><p>La simulación representa el proceso mediante una lógica LADDER controlada por tiempos.</p><pre><code class="language-text">Entradas simuladas
+<!--StartFragment--><html><head></head><body><h1>Arquitectura de la solución</h1><h2>CODESYS</h2><p>La simulación representa el proceso mediante una lógica LADDER controlada por tiempos.</p><pre><code class="language-text">lógica LADDER
        ↓
-Lógica LADDER
+Entradas simuladas
        ↓
 Temporizadores / contador
        ↓

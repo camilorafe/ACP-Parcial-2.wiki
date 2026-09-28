@@ -31,11 +31,8 @@ Transporte de salida
 
 ## Variables principales del proceso
 
-* Presencia de caja.
-* Presencia de mandarina/objeto.
+* Presencia de objeto.
 * Estado de las bandas.
 * Conteo de elementos.
 * Estado del sistema.
 * Start / Stop.
-* Emergencia.
-* Indicadores de funcionamiento y anomalía.

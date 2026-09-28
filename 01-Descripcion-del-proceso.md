@@ -31,8 +31,9 @@ Transporte de salida
 
 ## Variables principales del proceso
 
-* Presencia de objeto.
+* Presencia de objeto(Naranja/Caja).
 * Estado de las bandas.
 * Conteo de elementos.
 * Estado del sistema.
 * Start / Stop.
+* Emergencia.

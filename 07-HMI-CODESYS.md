@@ -19,6 +19,8 @@ Variables de proceso
        HMI
         ↓
 Animaciones e indicadores
-</code></pre><blockquote><p><strong>PENDIENTE:</strong> agregar captura de la HMI y señalar visualmente cada elemento con su variable correspondiente.</p></blockquote></body></html><!--EndFragment-->
+</code></pre><blockquote><p></p></blockquote></body></html><!--EndFragment-->
 </body>
+<img width="822" height="467" alt="image" src="https://github.com/user-attachments/assets/7476b991-3411-4a5f-bc05-2b0dbdc10aed" />
+
 </html>

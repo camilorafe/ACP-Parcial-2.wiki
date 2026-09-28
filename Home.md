@@ -13,7 +13,7 @@
 
 ## Objetivo
 
-Automatizar el proceso de empaquetamiento de mandarinas de calidad de exportación mediante PLC, sensores, actuadores y una interfaz HMI.
+Automatizar el proceso de empaquetamiento de mandarinas de calidad de exportación mediante PLC, sensores, actuadores, la simulacion pertinente en codesys con una visualizacion de interfaz HMI y validacion de codigo ladder en Openplc.
 
 El proceso de referencia contempla **50 mandarinas por caja** y una meta de **100 cajas diarias**.
 
@@ -25,7 +25,7 @@ El proceso de referencia contempla **50 mandarinas por caja** y una meta de **10
 ## Navegación
 
 * [[Descripción del proceso](01-Descripcion-del-proceso)
-* [[Requerimientos](02-Requerimientos-y-restricciones)
+* [[Requerimientos](02-Requerimientos)
 * [[Arquitectura de la solución](03-Arquitectura-de-la-solucion)
 * [[Definición de variables](04-Definicion-de-variables)
 * [[Diagrama secuencial](05-Diagrama-secuencial)
@@ -33,6 +33,5 @@ El proceso de referencia contempla **50 mandarinas por caja** y una meta de **10
 * [[HMI CODESYS](07-HMI-CODESYS)
 * [[Prototipo físico](08-Prototipo-fisico)
 * [[Validación](09-Validacion)
-* [[Roles y contribuciones](10-Roles-y-contribuciones)
 * [[Uso de IA](11-Uso-de-IA)
 * [[Referencias y anexos](12-Referencias-y-anexos)

@@ -28,7 +28,5 @@ La HMI representa los elementos principales del proceso y utiliza variables de `
 | `tAnimClock` | Temporización de la animación |
 
 ## 7.3 Captura de la HMI
-
-![HMI del proceso de empaque] src="https://github.com/user-attachments/assets/7476b991-3411-4a5f-bc05-2b0dbdc10aed" />
-
+<img width="822" height="467" alt="image" src="https://github.com/user-attachments/assets/cda3620f-abfa-4fc9-a1b7-dbeb76302e2c" />
 </html>

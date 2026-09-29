@@ -82,3 +82,5 @@ El prototipo demuestra la funcionalidad del control. La meta industrial de 100 c
 <img width="1600" height="900" alt="Prototipo físico" src="https://github.com/user-attachments/assets/80507e75-82be-4463-ad9e-ac7372ad7649" />
 
 ### Video de validación
+
+https://youtu.be/OD_rIwZU2TE

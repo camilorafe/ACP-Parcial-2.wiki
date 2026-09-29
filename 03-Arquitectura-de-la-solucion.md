@@ -1,137 +1,166 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Arquitectura de la solución</h1><h2>CODESYS</h2><p>La simulación representa el proceso mediante una lógica LADDER controlada por tiempos.</p><pre><code class="language-text">lógica LADDER
-       ↓
-Entradas simuladas
-       ↓
-Temporizadores / contador
-       ↓
-Actuadores simulados
-       ↓
-HMI
-</code></pre><p>Parámetros utilizados:</p>
-Parámetro | Valor
--- | --
-Llegada de caja | 8 s
-Salida de caja | 4 s
-Intervalo entre objetos | 7,8 s
-Ciclo MainTask | 20 ms
-Ciclo de visualización | 100 ms
-
-<h2>Prototipo físico</h2><p>El montaje utiliza una <strong>Arduino R4 WiFi</strong>, sensores, actuadores, indicadores y un driver de motores.</p><pre><code class="language-text">Sensores ──┐
-Start/Stop ├──&gt; Controlador ──&gt; Driver ──&gt; Motores
-Emergencia ┘         │
-                     └────────────&gt; Indicadores
-</code></pre><blockquote><p></p></blockquote></body></html><!--EndFragment-->
-</body>
-</html>
-
 # 03. Arquitectura de la solución
 
-La solución integra el sistema de control, sensores, actuadores e indicadores mediante un Arduino UNO R3 y un puente H L298N.
+La solución está dividida en dos entornos de validación que implementan la misma secuencia funcional.
 
-## 3.1 Diagrama de circuito
+## 3.1 Arquitectura de simulación — CODESYS
+
+En CODESYS V3.5 se implementó la lógica LADDER y una HMI que representa dinámicamente el proceso.
+
+```text
+Lógica LADDER
+      ↓
+Temporizadores de simulación
+      ↓
+Sensores simulados
+      ↓
+Contador y estados internos
+      ↓
+Actuadores simulados
+      ↓
+HMI
+```
+
+Los valores de referencia utilizados en la lógica de simulación son:
+
+| Evento | Tiempo de referencia |
+|---|---:|
+| Llegada de caja a S1 | 3 s |
+| Salida de caja llena | 2 s |
+| Intervalo entre mandarinas | 1 s |
+
+Estos tiempos no representan tiempos industriales reales; se seleccionaron para observar claramente la secuencia durante la simulación.
+
+## 3.2 Arquitectura del prototipo físico — OpenPLC
+
+El prototipo utiliza un **Arduino UNO R3** como plataforma compatible con OpenPLC.
+
+```text
+Pulsadores ──────┐
+Sensores FC-51 ──┼──> Arduino UNO R3 / OpenPLC ──> L298N ──> Motores
+                 │                 │
+                 │                 └───────────────> Indicadores LED
+                 └── Start / Stop / Emergency
+```
+
+Componentes principales:
+
+- Arduino UNO R3.
+- Dos sensores infrarrojos FC-51.
+- Puente H L298N.
+- Dos motores DC de 9 V, uno por banda.
+- Fuente externa de 9 V para los motores.
+- Tres pulsadores físicos: Start, Stop y Emergency.
+- Indicadores luminosos.
+- Protoboard y cableado.
+- Dos bandas transportadoras y embudo mecánico de guiado.
+
+## 3.3 Diagrama de circuito
 
 ```mermaid
 flowchart LR
     subgraph ARD["Arduino UNO R3"]
-        D2["D2 - Start"]
-        D3["D3 - Stop"]
-        D4["D4 - Emergency"]
-        D5["D5 - S1"]
-        D6["D6 - S2"]
-        D7["D7 - Motor Boxes"]
-        D8["D8 - Motor Oranges"]
-        D12["D12 - Pilot Run"]
-        D13["D13 - Pilot Fault"]
-        A5V["5V"]
+        D2["D2 / %IX0.0<br/>Start"]
+        D3["D3 / %IX0.1<br/>Stop"]
+        D4["D4 / %IX0.2<br/>Emergency"]
+        D5["D5 / %IX0.3<br/>S1 Box"]
+        D6["D6 / %IX0.4<br/>S2 Orange"]
+        D7["D7 / %QX0.0<br/>Motor Boxes"]
+        D8["D8 / %QX0.1<br/>Motor Oranges"]
+        D12["D12 / %QX0.2<br/>Pilot Run"]
+        D13["D13 / %QX0.3<br/>Pilot Fault"]
+        A5V["5 V"]
         AGND["GND"]
     end
 
-    subgraph BTN["Botones"]
-        B1["Botón Start"]
-        B2["Botón Stop"]
-        B3["Botón Emergency"]
-        R1["10kΩ"]
-        R2["10kΩ"]
-        R3["10kΩ"]
+    subgraph BTN["Pulsadores"]
+        BS["START"]
+        BP["STOP"]
+        BE["EMERGENCY"]
+        RS["10 kΩ"]
+        RP["10 kΩ"]
+        RE["10 kΩ"]
     end
 
     subgraph SEN["Sensores FC-51"]
-        S1M["FC-51 S1"]
-        S2M["FC-51 S2"]
-    end
-
-    subgraph LEDS["Indicadores"]
-        L1["LED Run + 220Ω"]
-        L2["LED Fault + 220Ω"]
+        S1["S1<br/>Caja"]
+        S2["S2<br/>Mandarina"]
     end
 
     subgraph HBR["Puente H L298N"]
+        ENA["ENA<br/>habilitado"]
         IN1["IN1"]
         IN2["IN2"]
-        IN3["IN3"]
-        IN4["IN4"]
-        ENA["ENA (jumper ON)"]
-        ENB["ENB (jumper ON)"]
         OUT1["OUT1"]
         OUT2["OUT2"]
+        ENB["ENB<br/>habilitado"]
+        IN3["IN3"]
+        IN4["IN4"]
         OUT3["OUT3"]
         OUT4["OUT4"]
-        VS["12V / VS"]
+        VS["VS / borne 12V<br/>alimentado con 9 V"]
         HGND["GND"]
     end
 
-    subgraph MOT["Motores"]
-        M1["Motor banda cajas 9V"]
-        M2["Motor banda frutas 9V"]
+    subgraph MOT["Motores DC 9 V"]
+        M1["Motor banda cajas"]
+        M2["Motor banda mandarinas"]
     end
 
-    subgraph PSU["Fuente externa 9V"]
-        P9["+9V"]
-        PG["GND"]
+    subgraph IND["Indicadores"]
+        LR["LED RUN<br/>220–330 Ω"]
+        LF["LED FAULT<br/>220–330 Ω"]
     end
 
-    A5V --> B1
-    A5V --> B2
-    A5V --> B3
+    subgraph PSU["Fuente externa"]
+        P9["+9 V"]
+        PG["0 V / GND"]
+    end
 
-    B1 --> D2
-    B2 --> D3
-    B3 --> D4
+    A5V --> BS
+    A5V --> BP
+    A5V --> BE
+    BS --> D2
+    BP --> D3
+    BE --> D4
+    D2 --> RS --> AGND
+    D3 --> RP --> AGND
+    D4 --> RE --> AGND
 
-    D2 --> R1
-    D3 --> R2
-    D4 --> R3
+    A5V -->|VCC| S1
+    AGND -->|GND| S1
+    S1 -->|OUT| D5
 
-    R1 --> AGND
-    R2 --> AGND
-    R3 --> AGND
-
-    A5V --> S1M
-    A5V --> S2M
-    AGND --> S1M
-    AGND --> S2M
-
-    S1M -->|OUT| D5
-    S2M -->|OUT| D6
-
-    D12 --> L1
-    D13 --> L2
-    L1 --> AGND
-    L2 --> AGND
+    A5V -->|VCC| S2
+    AGND -->|GND| S2
+    S2 -->|OUT| D6
 
     D7 --> IN1
     AGND --> IN2
+    ENA --> OUT1
+    IN1 --> OUT1
+    IN2 --> OUT2
+    OUT1 --> M1 --> OUT2
+
     D8 --> IN3
     AGND --> IN4
+    ENB --> OUT3
+    IN3 --> OUT3
+    IN4 --> OUT4
+    OUT3 --> M2 --> OUT4
+
+    D12 --> LR --> AGND
+    D13 --> LF --> AGND
 
     P9 --> VS
     PG --> HGND
     AGND --> HGND
+```
 
-    OUT1 --> M1
-    M1 --> OUT2
+### Consideraciones del circuito
 
-    OUT3 --> M2
-    M2 --> OUT4
+- Los motores se conectan entre `OUT1-OUT2` y `OUT3-OUT4`; ninguno de sus terminales se conecta directamente a GND.
+- La fuente externa alimenta la etapa de potencia del L298N.
+- El GND del Arduino, el GND del L298N y el negativo de la fuente comparten una referencia común.
+- Los GPIO del Arduino únicamente entregan señales de control al driver; no suministran la corriente de los motores.
+- Los sensores FC-51 se alimentan desde 5 V y entregan una señal digital a D5 y D6.
+- La polaridad lógica de los sensores se verificó durante las pruebas para que el estado usado por el programa represente correctamente la detección.

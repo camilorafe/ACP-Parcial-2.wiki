@@ -29,4 +29,8 @@
     Enlace a la conversación: https://gemini.google.com/share/d/1JuSN5npqMPYS9wtxLanVWT4QCoSsy9CQ?usp=sharing
     https://chatgpt.com/share/6abb2edd-16d4-83e9-bbcf-eea50d68b1d7
 
+##Referencias 
+https://youtu.be/7UsmJgHU6wk?si=56k18I3NmbsuhgOD
+https://www.youtube.com/watch?v=mx_97DpSbk8&list=LL&index=1&t=2406s
+https://www.youtube.com/live/4BvEfH8ObZM?si=eWdwHefQg4bBl6Ux
 

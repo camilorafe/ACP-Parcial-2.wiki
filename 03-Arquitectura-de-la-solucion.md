@@ -156,11 +156,3 @@ flowchart LR
     AGND --> HGND
 ```
 
-### Consideraciones del circuito
-
-- Los motores se conectan entre `OUT1-OUT2` y `OUT3-OUT4`; ninguno de sus terminales se conecta directamente a GND.
-- La fuente externa alimenta la etapa de potencia del L298N.
-- El GND del Arduino, el GND del L298N y el negativo de la fuente comparten una referencia común.
-- Los GPIO del Arduino únicamente entregan señales de control al driver; no suministran la corriente de los motores.
-- Los sensores FC-51 se alimentan desde 5 V y entregan una señal digital a D5 y D6.
-- La polaridad lógica de los sensores se verificó durante las pruebas para que el estado usado por el programa represente correctamente la detección.

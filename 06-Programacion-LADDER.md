@@ -1,35 +1,92 @@
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>06. Programación LADDER</h1><p>La lógica de control se desarrolló en <strong>CODESYS V3.5</strong> mediante <code inline="">PLC_PRG</code>.</p><h2>6.1 Estructura de control</h2><p>El programa utiliza:</p><ul><li><p><code inline="">BOOL</code> para señales de control, sensores, actuadores y pilotos.</p></li><li><p><code inline="">R_TRIG</code> para detectar eventos de flanco.</p></li><li><p><code inline="">CTU</code> para realizar el conteo de naranjas.</p></li><li><p><code inline="">TON</code> para controlar los tiempos de simulación y animación.</p></li><li><p><code inline="">WORD</code> para almacenar el conteo de naranjas.</p></li></ul><h2>6.2 Secuencia general</h2><pre><code class="language-text">START
-  ↓
-Activación del sistema
-  ↓
-Transporte de caja
-  ↓
-Detección de caja
-  ↓
-Transporte de naranjas
-  ↓
-Detección y conteo
-  ↓
-Condición de caja llena
-  ↓
-Salida de caja
-  ↓
-Nuevo ciclo
-</code></pre><p>Las condiciones <code inline="">STOP</code> y <code inline="">EMERGENCY</code> permiten detener el funcionamiento del proceso.</p><h2>6.3 Variables principales utilizadas</h2><pre><code class="language-text">xStart          → Inicio
-xStop           → Parada
-xEmergency      → Emergencia
-xS1_BoxPresent  → Sensor de caja
-xS2_OrangeSensor → Sensor de naranjas
-xSystemOn       → Estado del sistema
-xBoxFull        → Caja llena
-xMotorBoxes     → Motor de cajas
-xMotorOranges   → Motor de naranjas
-xPilotRun       → Piloto de funcionamiento
-xPilotFault     → Piloto de anomalía
+# 06. Programación LADDER
 
-<h2>6.4 Conteo</h2><p>El conteo se realiza mediante:</p><pre><code class="language-text">fbS2Edge → fbOrangeCounter → iOrangeCount
-</code></pre><p>En la implementación actual de simulación se utiliza un límite experimental de <strong>5 objetos</strong> para facilitar las pruebas del prototipo.</p><blockquote><p>
-</body>
-</html>
+La estrategia de control se desarrolló en lenguaje LADDER. Se mantuvo una lógica común entre CODESYS y OpenPLC, separando únicamente las redes que simulan sensores mediante temporizadores.
+
+## 6.1 Elementos utilizados
+
+- `BOOL` para entradas, salidas y estados internos.
+- Bobinas `SET` y `RESET` para memorizar el estado del sistema.
+- `R_TRIG` para generar un único pulso de conteo por activación de S2.
+- `CTU` para contar las mandarinas.
+- `TON` para la aproximación controlada por tiempo en CODESYS.
+- Variables enteras para conteo y animación.
+
+## 6.2 Redes principales
+
+| Red | Función | Descripción |
+|---:|---|---|
+| 1 | Arranque | `xStart`, junto con las condiciones de Stop y Emergency, realiza `SET` de `xSystemOn`. |
+| 2 | Stop | Al activar `xStop` se realiza `RESET` de `xSystemOn`. |
+| 3 | Emergency | Al activar `xEmergency` se realiza `RESET` de `xSystemOn`. |
+| 4 | Detección de flanco | `xS2_OrangeSensor` alimenta `fbS2Edge (R_TRIG)`. |
+| 5 | Conteo | `fbOrangeCounter (CTU)` incrementa una vez por pulso de S2 mientras exista una caja y el sistema esté habilitado. |
+| 6 | Motor de cajas | Activa la banda de cajas cuando no hay caja en S1 o cuando la caja está llena. |
+| 7 | Motor de mandarinas | Activa la banda de mandarinas únicamente si existe caja y todavía no está llena. |
+| 8 | Piloto RUN | `xPilotRun` refleja `xSystemOn`. |
+| 9 | Piloto FAULT | `xPilotFault` refleja la condición `xEmergency`. |
+
+
+## 6.3 Diagrama lógico equivalente
+
+```mermaid
+flowchart LR
+    SYS["xSystemOn"]
+    S1["xS1_BoxPresent"]
+    BF["xBoxFull"]
+    S2["xS2_OrangeSensor"]
+    EMG["xEmergency"]
+
+    N1["NOT"]
+    N2["NOT"]
+    ORB["OR"]
+    ANDB["AND"]
+    ANDO["AND"]
+
+    S1 --> N1
+    N1 --> ORB
+    BF --> ORB
+    SYS --> ANDB
+    ORB --> ANDB
+    ANDB --> MB["xMotorBoxes"]
+
+    BF --> N2
+    SYS --> ANDO
+    S1 --> ANDO
+    N2 --> ANDO
+    ANDO --> MO["xMotorOranges"]
+
+    S2 --> RT["R_TRIG"]
+    RT --> CTU["CTU<br/>PV = 5"]
+    SYS --> CTU
+    S1 --> CTU
+    CTU --> CNT["iOrangeCount"]
+    CTU --> BF
+
+    SYS --> RUN["xPilotRun"]
+    EMG --> FAULT["xPilotFault"]
+```
+
+## 6.5¿4 Redes exclusivas de simulación CODESYS
+
+Para cumplir con la aproximación controlada por tiempo, CODESYS incluye redes adicionales:
+
+| Red | Función |
+|---:|---|
+| 10 | Ejecuta `tBoxArrival` cuando la banda de cajas busca una caja. |
+| 11 | Al cumplirse el tiempo de llegada, simula `xS1_BoxPresent = TRUE`. |
+| 12 | Ejecuta `tBoxExit` cuando una caja llena está siendo retirada. |
+| 13 | Al cumplirse la salida, simula `xS1_BoxPresent = FALSE`. |
+| 14 | Ejecuta `tOrangeInterval` mientras la banda de mandarinas está activa. |
+| 15 | Genera el pulso simulado de S2 para el conteo. |
+
+Estas redes **no se utilizan en el prototipo físico**, porque OpenPLC recibe directamente las señales de los sensores FC-51.
+
+## 6.6 Escalamiento del contador
+
+El bloque `CTU` se configuró con:
+
+```text
+PV = 5
+```
+
+Al alcanzar el valor 5, `Q` activa `xBoxFull`. Esto no apaga todo el sistema: cambia la etapa del proceso, deteniendo la banda de mandarinas y habilitando la banda de cajas para retirar la caja llena.

@@ -9,7 +9,7 @@ Emergencia | Detiene el proceso
 Detección | Detecta objetos
 Límite de conteo | Detiene después de 5 objetos
 
-<h2>Limitación</h2><p>El sistema de detección actual identifica la presencia de un objeto, pero <strong>no diferencia entre una mandarina y una caja</strong>.</p><h2>Evidencia</h2><p>Prototipo físico></p><blockquote><p>
+<h2>Limitación</h2><p>El sistema de detección actual identifica la presencia de un objeto, pero <strong>no diferencia entre una mandarina y una caja</strong>.</p><h2>Evidencia</h2><p> Prototipo físico </p><blockquote><p>
 <img width="1600" height="900" alt="WhatsApp Image 2026-09-28 at 7 44 23 PM" src="https://github.com/user-attachments/assets/80507e75-82be-4463-ad9e-ac7372ad7649" />
 
 </html>
